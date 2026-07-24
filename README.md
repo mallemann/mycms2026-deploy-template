@@ -11,7 +11,9 @@ For Teams to collaborate on Projects, Tasks, Meetings, OKRs, Files.
 
 - **Navigation builder** — compose pages from widgets via a drag-and-drop-style admin
 - **Widgets** — Home, HTML pages, Tasks (ToDo), Meetings, Projects, OKR, Downloads, Vault, Search, Timeline
+- **Projects** — with journal entries that support file attachments
 - **User management** — role-based access (Public / Member / Administrator + custom roles)
+- **Activity log** — tracks logins and page visits per user (Administrators excluded)
 - **Image upload** — TinyMCE editor with integrated image management
 - **Weekly mail / reporting** — configurable digest emails via SMTP
 - **PWA ready** — installable as a progressive web app
@@ -80,7 +82,15 @@ App_Data/
   site.json          ← Site configuration (title, base URL, SMTP)
   navigation.json    ← Navigation structure
   users.json         ← User accounts (created by setup wizard)
+  roles.json         ← Custom roles
   gruppen.json       ← Groups / classes
+  todos.json         ← Tasks (ToDo widget)
+  meetings.json      ← Meetings
+  okrs.json          ← OKRs
+  downloads.json     ← Downloads widget entries
+  kontexts.json      ← Project contexts
+  weeklymail.json    ← Weekly mail / digest configuration
+  activity-log.json  ← Per-user login and page-visit log
   pages/             ← HTML page content
   uploads/images/    ← Uploaded images
   demo/              ← Optional demo data (copied on setup if requested)
@@ -92,6 +102,8 @@ wwwroot/
 web.config
 appsettings.json
 ```
+
+All `App_Data/*.json` files are created automatically by the app (mostly during the setup wizard) — they don't ship with the release.
 
 `App_Data/` is not overwritten on re-deploy — your content and configuration survive updates.
 
@@ -114,4 +126,4 @@ appsettings.json
 
 ## License
 
-MIT
+[PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — free for noncommercial use (personal, educational, nonprofit, government). Commercial use requires a separate license from the copyright holder.
