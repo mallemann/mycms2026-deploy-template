@@ -46,7 +46,7 @@ Create a new IIS application pointing to the folder. Set the application pool to
 - **.NET CLR version:** No Managed Code
 - **Managed pipeline mode:** Integrated
 
-Ensure the application pool identity has **write access** to the `App_Data/` folder.
+Ensure the application pool identity has **write access** to the `App_Data/` folder — see [Troubleshooting → App_Data permissions](#app_data-permissions) for the exact steps.
 
 ### 3. First Launch
 
@@ -122,6 +122,47 @@ All `App_Data/*.json` files are created automatically by the app (mostly during 
 ## Backup
 
 1. Just copy all Files from App_Data 
+
+---
+
+## Troubleshooting
+
+### App_Data permissions
+
+**Symptom:** On first launch the setup wizard does not appear. Instead you get one of these:
+
+- `ERR_TOO_MANY_REDIRECTS` / "redirected you too many times" (older builds)
+- a generic error page / HTTP 500 on `/Setup` (current builds)
+
+**Cause:** The application pool identity cannot write to `App_Data/`. On first start MyCMS creates `App_Data/site.json`; if that fails, the request ends in an error. The Windows Event Log (*Application*, source *.NET Runtime*) then shows:
+
+```
+System.UnauthorizedAccessException: Access to the path '...\App_Data\site.json' is denied.
+```
+
+By default IIS grants the group `IIS_IUSRS` only **read** access to `C:\inetpub\wwwroot\...`. The app pool needs **Modify** on `App_Data/`.
+
+**Fix (command line):** Open a command prompt **as Administrator** and run — replace the path and the app pool name with yours:
+
+```
+icacls "C:\inetpub\wwwroot\mycms2026\App_Data" /grant "IIS AppPool\MyCMS2026:(OI)(CI)M"
+```
+
+- `IIS AppPool\<name>` is the identity of the application pool (default identity *ApplicationPoolIdentity*). The name is shown in IIS Manager under **Application Pools**.
+- `(OI)(CI)` applies the permission to all files and subfolders created later (e.g. `uploads/`, `pages/`).
+- `M` = Modify (read, write, create, delete).
+
+**Fix (Explorer):**
+
+1. Right-click `App_Data` → **Properties** → **Security** → **Edit** → **Add**
+2. Location: the local computer; enter `IIS AppPool\<your app pool name>` → **Check Names** → **OK**
+   (the name is not found via *Advanced → Find*, it must be typed in)
+3. Tick **Modify** under *Allow* → **OK**
+
+If the app pool runs under a different identity (e.g. *NetworkService* or a domain account), grant Modify to that account instead.
+
+**Verify:** Reload the site. The setup wizard should appear, and after completing it `App_Data/` contains `site.json`, `users.json` and `setup-complete`. No app pool restart is needed.
+
 ---
 
 ## License
