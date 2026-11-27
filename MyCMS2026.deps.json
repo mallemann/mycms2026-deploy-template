@@ -9,30 +9,31 @@
       "MyCMS2026/1.0.0": {
         "dependencies": {
           "BCrypt.Net-Next": "4.2.0",
-          "HtmlSanitizer": "9.0.892",
+          "HtmlSanitizer": "11.0.26",
           "MailKit": "4.16.0",
-          "MimeKit": "4.16.0"
+          "MimeKit": "4.16.0",
+          "System.Security.Cryptography.Pkcs": "11.0.0"
         },
         "runtime": {
           "MyCMS2026.dll": {}
         }
       },
-      "AngleSharp/0.17.1": {
+      "AngleSharp/1.10.0": {
         "runtime": {
-          "lib/netstandard2.0/AngleSharp.dll": {
-            "assemblyVersion": "0.17.1.0",
-            "fileVersion": "0.17.1.0"
+          "lib/net8.0/AngleSharp.dll": {
+            "assemblyVersion": "1.10.0.0",
+            "fileVersion": "1.10.0.0"
           }
         }
       },
-      "AngleSharp.Css/0.17.0": {
+      "AngleSharp.Css/1.4.0": {
         "dependencies": {
-          "AngleSharp": "0.17.1"
+          "AngleSharp": "1.10.0"
         },
         "runtime": {
-          "lib/net7.0/AngleSharp.Css.dll": {
-            "assemblyVersion": "0.17.0.0",
-            "fileVersion": "0.17.0.0"
+          "lib/net8.0/AngleSharp.Css.dll": {
+            "assemblyVersion": "1.4.0.0",
+            "fileVersion": "1.4.0.0"
           }
         }
       },
@@ -52,21 +53,22 @@
           }
         }
       },
-      "HtmlSanitizer/9.0.892": {
+      "HtmlSanitizer/11.0.26": {
         "dependencies": {
-          "AngleSharp": "0.17.1",
-          "AngleSharp.Css": "0.17.0"
+          "AngleSharp": "1.10.0",
+          "AngleSharp.Css": "1.4.0"
         },
         "runtime": {
           "lib/net8.0/HtmlSanitizer.dll": {
-            "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.892.0"
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.0"
           }
         }
       },
       "MailKit/4.16.0": {
         "dependencies": {
-          "MimeKit": "4.16.0"
+          "MimeKit": "4.16.0",
+          "System.Formats.Asn1": "11.0.0"
         },
         "runtime": {
           "lib/net8.0/MailKit.dll": {
@@ -75,10 +77,21 @@
           }
         }
       },
+      "Microsoft.Bcl.Cryptography/11.0.0": {
+        "dependencies": {
+          "System.Formats.Asn1": "11.0.0"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Microsoft.Bcl.Cryptography.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018"
+          }
+        }
+      },
       "MimeKit/4.16.0": {
         "dependencies": {
           "BouncyCastle.Cryptography": "2.6.2",
-          "System.Security.Cryptography.Pkcs": "8.0.1"
+          "System.Security.Cryptography.Pkcs": "11.0.0"
         },
         "runtime": {
           "lib/net8.0/MimeKit.dll": {
@@ -87,19 +100,23 @@
           }
         }
       },
-      "System.Security.Cryptography.Pkcs/8.0.1": {
+      "System.Formats.Asn1/11.0.0": {
         "runtime": {
-          "lib/net8.0/System.Security.Cryptography.Pkcs.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+          "lib/netstandard2.0/System.Formats.Asn1.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018"
           }
+        }
+      },
+      "System.Security.Cryptography.Pkcs/11.0.0": {
+        "dependencies": {
+          "Microsoft.Bcl.Cryptography": "11.0.0",
+          "System.Formats.Asn1": "11.0.0"
         },
-        "runtimeTargets": {
-          "runtimes/win/lib/net8.0/System.Security.Cryptography.Pkcs.dll": {
-            "rid": "win",
-            "assetType": "runtime",
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+        "runtime": {
+          "lib/netstandard2.1/System.Security.Cryptography.Pkcs.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018"
           }
         }
       }
@@ -111,19 +128,19 @@
       "serviceable": false,
       "sha512": ""
     },
-    "AngleSharp/0.17.1": {
+    "AngleSharp/1.10.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-5MPI4bbixlwxb0W/smOMeIR+QlxMy5/5jD+WnIAw4pBC+7AhLPe5bS3cLgQMJyvd6q0A48sG+uYOt/ep406GLA==",
-      "path": "anglesharp/0.17.1",
-      "hashPath": "anglesharp.0.17.1.nupkg.sha512"
+      "sha512": "sha512-jibGB16fKOT+p0T7/eMzsiHj/V43QXg/wGQot4VWHF3zEdH+RGco8rHFNeAbf526CrSOkA8WwILz3DDus+cUUA==",
+      "path": "anglesharp/1.10.0",
+      "hashPath": "anglesharp.1.10.0.nupkg.sha512"
     },
-    "AngleSharp.Css/0.17.0": {
+    "AngleSharp.Css/1.4.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-bg0AcugmX6BFEi/DHG61QrwRU8iuiX4H8LZehdIzYdqOM/dgb3BsCTzNIcc1XADn4+xfQEdVwJYTSwUxroL4vg==",
-      "path": "anglesharp.css/0.17.0",
-      "hashPath": "anglesharp.css.0.17.0.nupkg.sha512"
+      "sha512": "sha512-AAy28SOmB5EOdXqJC9dVBCKKeoQHyU2EKVMGpy/PT0jJpFvLd4bd5TyufwN09/piQmh0DBtkEn0X/F0SYuF9xQ==",
+      "path": "anglesharp.css/1.4.0",
+      "hashPath": "anglesharp.css.1.4.0.nupkg.sha512"
     },
     "BCrypt.Net-Next/4.2.0": {
       "type": "package",
@@ -139,12 +156,12 @@
       "path": "bouncycastle.cryptography/2.6.2",
       "hashPath": "bouncycastle.cryptography.2.6.2.nupkg.sha512"
     },
-    "HtmlSanitizer/9.0.892": {
+    "HtmlSanitizer/11.0.26": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-zdkMmpNCjTkxna8Y+jmPIFm2st+HjHrf32yNElFYwe7L4GmDm+mdKR6TzDyf6ewJ0RUUz84D4IkHNgrwGi4VbQ==",
-      "path": "htmlsanitizer/9.0.892",
-      "hashPath": "htmlsanitizer.9.0.892.nupkg.sha512"
+      "sha512": "sha512-ZGjvcmVumFkxxT1JSvENjoTscgJPgpEMMxSdgdfEzWo7HgbYdxohxWtLB0v9+vXb9kTi++ZQok/AvJo6W1otXw==",
+      "path": "htmlsanitizer/11.0.26",
+      "hashPath": "htmlsanitizer.11.0.26.nupkg.sha512"
     },
     "MailKit/4.16.0": {
       "type": "package",
@@ -153,6 +170,13 @@
       "path": "mailkit/4.16.0",
       "hashPath": "mailkit.4.16.0.nupkg.sha512"
     },
+    "Microsoft.Bcl.Cryptography/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ORy81TXv7dmqfiY1jTVHrloBCglead8XNuwuTIAHm3LkoBcI51e2b2NpWB0sIcH2pJTsFuO+lTc6gW6++L/1Fw==",
+      "path": "microsoft.bcl.cryptography/11.0.0",
+      "hashPath": "microsoft.bcl.cryptography.11.0.0.nupkg.sha512"
+    },
     "MimeKit/4.16.0": {
       "type": "package",
       "serviceable": true,
@@ -160,12 +184,19 @@
       "path": "mimekit/4.16.0",
       "hashPath": "mimekit.4.16.0.nupkg.sha512"
     },
-    "System.Security.Cryptography.Pkcs/8.0.1": {
+    "System.Formats.Asn1/11.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-CoCRHFym33aUSf/NtWSVSZa99dkd0Hm7OCZUxORBjRB16LNhIEOf8THPqzIYlvKM0nNDAPTRBa1FxEECrgaxxA==",
-      "path": "system.security.cryptography.pkcs/8.0.1",
-      "hashPath": "system.security.cryptography.pkcs.8.0.1.nupkg.sha512"
+      "sha512": "sha512-RSIrJ7D8gEHykZWTfS/r9tz/G5YpxIQAaFFXSLLHhVaRed+/26KvqaXvUtqqMJMlNjubAcMvf3UJ+E6ABT8AWw==",
+      "path": "system.formats.asn1/11.0.0",
+      "hashPath": "system.formats.asn1.11.0.0.nupkg.sha512"
+    },
+    "System.Security.Cryptography.Pkcs/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-G8mTjSWrwaPJ2bJRbKuI4ZqdKUYcANK0KtNH3s8/va3nXiF/Pk/yhv2R17rv5PBKJO5+ZXDyhTnZXh0W9v0J8w==",
+      "path": "system.security.cryptography.pkcs/11.0.0",
+      "hashPath": "system.security.cryptography.pkcs.11.0.0.nupkg.sha512"
     }
   }
 }
