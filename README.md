@@ -24,8 +24,8 @@ For Teams to collaborate on Projects, Tasks, Meetings, OKRs, Files.
 
 ## Requirements
 
-- Windows Server with IIS (or any host supporting ASP.NET Core 8)
-- .NET 8 Runtime
+- Windows Server with IIS (or any host supporting ASP.NET Core 10)
+- .NET 10 Runtime — on IIS install the **ASP.NET Core 10 Hosting Bundle** (since December 2026; earlier versions of MyCMS2026 used .NET 8)
 - Write access to the `App_Data/` directory
 
 ---
