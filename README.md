@@ -19,6 +19,7 @@ For Teams to collaborate on Projects, Tasks, Meetings, OKRs, Files.
 - **PWA ready** — installable as a progressive web app
 - **IIS subdirectory support** — runs cleanly under a path prefix (e.g. `/mycms2026/`)
 - **First-run setup wizard** — configure site name, admin account and optional demo data on first launch
+- **Optional AI chatbot** (`wChatBot`) — embeds a protected MasBot chatbot as a page; requires a MasBot account (see [Optional: MasBot chatbot](#5-optional-masbot-chatbot))
 
 ---
 
@@ -60,6 +61,31 @@ Open the application in your browser. The **setup wizard** starts automatically 
 ### 4. Optional: SMTP Configuration
 
 After login, go to **Admin → Site Configuration** to configure your SMTP server for email delivery.
+
+### 5. Optional: MasBot chatbot
+
+The chatbot widget `wChatBot` connects MyCMS2026 to **MasBot**, a separate AI chatbot service operated by the author at `masdrive.ch/masbot`. MasBot is **not part of this package**, and MyCMS2026 works fully without it — the widget only appears once it is configured.
+
+**Access on request:** to use the widget you first need a MasBot account. Please ask via the [contact form](https://masdrive.ch/myprojects/contact.php); there is no entitlement to an account. MasBot runs with your **own API key** from an AI provider (Anthropic, OpenAI or xAI): store it in MasBot under **Mein Konto** and select **Eigener Schlüssel** for the bot. The AI usage is billed to your own provider account. The MasBot user interface is in German.
+
+With an account:
+
+1. Create a bot in MasBot and set up its knowledge base. Under **Einbinden → Zugangsschutz** enable protection and copy the bot ID and key; under **Allgemein → Weitere erlaubte Domains** add the domain of your MyCMS2026 instance.
+2. Add the section below to `appsettings.Production.json` (create the file next to `appsettings.json` if it does not exist) and restart the application pool:
+
+   ```json
+   "MasBot": {
+     "BaseUrl": "https://masdrive.ch/masbot/",
+     "TokenHours": 8,
+     "Bots": {
+       "<bot-id>": "<key>"
+     }
+   }
+   ```
+
+3. In **Navigation**, add a page with the widget `wChatBot` and the bot ID as ConfigString. The page's read role controls who may use the chatbot.
+
+The key never leaves your server; MyCMS2026 only passes a short-lived signed token to MasBot. Never commit `appsettings.Production.json` to a repository.
 
 ---
 
